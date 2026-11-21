@@ -1,0 +1,4 @@
+# output of visualize.jl and visualize_dynamics.jl
+figures/
+# system files
+.DS_Store

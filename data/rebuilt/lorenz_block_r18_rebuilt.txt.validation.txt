@@ -1,0 +1,74 @@
+Lorenz block (sigma = 10, b = 8/3, r = 18): 130440 vertices, 151108 cells (48708 chamber tetrahedra, 102400 tube prisms); I = 3200, J = 8, K = 1
+
+(V1) cell complex and embedding
+  all cell Jacobians certified positive (151108 of 151108)                       OK
+  every face lies in one or two cells (multiplicities Dict(2 => 280574, 1 => 145684)) OK
+  vertex links: 0 interior (2-spheres), 130440 boundary (disks)                  OK
+  boundary surface connected (145684 faces)                                      OK
+  every bilinear boundary face injective                                         OK
+  boundary faces pairwise separated (5626070 pairs with overlapping boxes, 110 s) OK
+
+(V2) block conditions (faces, edges, vertices) for all configurations
+  C          faces  30548 (exit  7030, entrance  23518), mixed edges   396 convex, vertices  15276 [  8 s] OK
+  L1         faces  21938 (exit  2450, entrance  19488), mixed edges  4886 convex, vertices  21924 [ 10 s] OK
+  L2         faces  16700 (exit  1868, entrance  14832), mixed edges  3722 convex, vertices  16686 [  9 s] OK
+  L3         faces  16808 (exit  1880, entrance  14928), mixed edges  3746 convex, vertices  16794 [  8 s] OK
+  L4         faces   2282 (exit   266, entrance   2016), mixed edges   518 convex, vertices   2268 [  2 s] OK
+  R1         faces  21938 (exit  2450, entrance  19488), mixed edges  4886 convex, vertices  21924 [ 10 s] OK
+  R2         faces  16700 (exit  1868, entrance  14832), mixed edges  3722 convex, vertices  16686 [  9 s] OK
+  R3         faces  16808 (exit  1880, entrance  14928), mixed edges  3746 convex, vertices  16794 [  8 s] OK
+  R4         faces   2282 (exit   266, entrance   2016), mixed edges   518 convex, vertices   2268 [  0 s] OK
+  C+L1       faces  52454 (exit  9464, entrance  42990), mixed edges  5264 convex, vertices  37182 [ 12 s] OK
+  L1+L2      faces  38606 (exit  4302, entrance  34304), mixed edges  8590 convex, vertices  38592 [ 10 s] OK
+  L2+L3      faces  33476 (exit  3732, entrance  29744), mixed edges  7450 convex, vertices  33462 [  8 s] OK
+  L3+L4      faces  19058 (exit  2130, entrance  16928), mixed edges  4246 convex, vertices  19044 [  4 s] OK
+  L4+C       faces  32798 (exit  7280, entrance  25518), mixed edges   896 convex, vertices  17526 [  6 s] OK
+  C+R1       faces  52454 (exit  9464, entrance  42990), mixed edges  5264 convex, vertices  37182 [ 13 s] OK
+  R1+R2      faces  38606 (exit  4302, entrance  34304), mixed edges  8590 convex, vertices  38592 [  9 s] OK
+  R2+R3      faces  33476 (exit  3732, entrance  29744), mixed edges  7450 convex, vertices  33462 [  9 s] OK
+  R3+R4      faces  19058 (exit  2130, entrance  16928), mixed edges  4246 convex, vertices  19044 [  4 s] OK
+  R4+C       faces  32798 (exit  7280, entrance  25518), mixed edges   896 convex, vertices  17526 [  6 s] OK
+  block      faces 145684 (exit 19798, entrance 125886), mixed edges 25960 convex, vertices 130440 [ 35 s] OK
+  cover B_L  faces  88116 (exit 13414, entrance  74702), mixed edges 13178 convex, vertices  72858 [ 38 s] OK
+  cover B_R  faces  88116 (exit 13414, entrance  74702), mixed edges 13178 convex, vertices  72858 [ 42 s] OK
+  cover B_LR faces 176232 (exit 26828, entrance 149404), mixed edges 26356 convex, vertices 145716 [ 72 s] OK
+
+(V3) empty invariant parts
+  Inv(C) = empty: zdot <= max|x| max|y| - b min z = -15.0545 < 0 on the box of C OK
+  Inv(L1) = empty: c.f >= 6.389 > 0 on all 19472 prisms (Bernstein), c = (447, 710, -544)/1000 OK
+  Inv(L2) = empty: c.f >= 25.483 > 0 on all 14816 prisms (Bernstein), c = (408, 97, 908)/1000 OK
+  Inv(L3) = empty: c.f >= 30.369 > 0 on all 14912 prisms (Bernstein), c = (-593, -798, -109)/1000 OK
+  Inv(L4) = empty: c.f >= 45.473 > 0 on all 2000 prisms (Bernstein), c = (-498, -30, -867)/1000 OK
+  Inv(R1) = empty: c.f >= 6.389 > 0 on all 19472 prisms (Bernstein), c = (-447, -710, -544)/1000 OK
+  Inv(R2) = empty: c.f >= 25.483 > 0 on all 14816 prisms (Bernstein), c = (-408, -97, 908)/1000 OK
+  Inv(R3) = empty: c.f >= 30.369 > 0 on all 14912 prisms (Bernstein), c = (593, 798, -109)/1000 OK
+  Inv(R4) = empty: c.f >= 45.473 > 0 on all 2000 prisms (Bernstein), c = (498, 30, -867)/1000 OK
+
+(V4) consecutive pairs: vertex classes on the glued slices
+  (C, L1) on slice 0: Sigma in C^-, Sigma in L1^+, Sigma cap L1^- = the two u-edges OK
+  (L1, L2) on slice 1217: Sigma in L1^-, Sigma in L2^+, Sigma cap L2^- = the two u-edges OK
+  (L2, L3) on slice 2143: Sigma in L2^-, Sigma in L3^+, Sigma cap L3^- = the two u-edges OK
+  (L3, L4) on slice 3075: Sigma in L3^-, Sigma in L4^+, Sigma cap L4^- = the two u-edges OK
+  (L4, C) on slice 3200: Sigma in L4^-, Sigma in C^+, Sigma cap C^- = the two u-edges OK
+  (C, R1) on slice 0: Sigma in C^-, Sigma in R1^+, Sigma cap R1^- = the two u-edges OK
+  (R1, R2) on slice 1217: Sigma in R1^-, Sigma in R2^+, Sigma cap R2^- = the two u-edges OK
+  (R2, R3) on slice 2143: Sigma in R2^-, Sigma in R3^+, Sigma cap R3^- = the two u-edges OK
+  (R3, R4) on slice 3075: Sigma in R3^-, Sigma in R4^+, Sigma cap R4^- = the two u-edges OK
+  (R4, C) on slice 3200: Sigma in R4^-, Sigma in C^+, Sigma cap C^- = the two u-edges OK
+
+(V5) exit set of the chamber and chamber transfers
+  exit faces of C: exactly the caps K_+-, the strip G_b and the bands D_L, D_R   OK
+  entrance faces of C: exactly the walls W_1, W_2, the strip G_t and the bands A_L, A_R OK
+  transfer L4 -> C -> L1: D cap cl(C^- minus D) = u-edges of D, ends of gamma_A in different components: eps = +1 OK
+  transfer L4 -> C -> R1: D cap cl(C^- minus D) = u-edges of D, ends of gamma_A in different components: eps = -1 OK
+  transfer R4 -> C -> L1: D cap cl(C^- minus D) = u-edges of D, ends of gamma_A in different components: eps = -1 OK
+  transfer R4 -> C -> R1: D cap cl(C^- minus D) = u-edges of D, ends of gamma_A in different components: eps = +1 OK
+  eps_LL = eps_RR = +1, eps_LR = eps_RL = -1                                     OK
+  word L     : h_{B_s} = +1 on H_1, Lef(h_{B_s}) = -1
+  word R     : h_{B_s} = +1 on H_1, Lef(h_{B_s}) = -1
+  word LR    : h_{B_s} = +1 on H_1, Lef(h_{B_s}) = -1
+  word LLR   : h_{B_s} = +1 on H_1, Lef(h_{B_s}) = -1
+  word LRR   : h_{B_s} = +1 on H_1, Lef(h_{B_s}) = -1
+  word LLRLR : h_{B_s} = +1 on H_1, Lef(h_{B_s}) = -1
+
+RESULT: ALL HYPOTHESES VERIFIED   (total 501 s)

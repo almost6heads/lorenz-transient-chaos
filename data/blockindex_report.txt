@@ -1,0 +1,27 @@
+Homology of the Lorenz block lorenz_block_r18.txt and of its loop blocks B_s, integer coefficients
+(Betti numbers in degrees 0, 1, 2, 3; torsion coefficients per degree)
+
+exact face types: 145748 faces (boundary of B, and chamber faces on the bands), not certified 0 (53 s)
+
+whole block B: 151041 cells; 1945129 simplices (355841 tetrahedra); 260884 boundary triangles (exit 32598, entrance 228286, unknown 0)
+    H(B)        Betti numbers [1, 2, 0, 0], no torsion
+    H(B^-)      Betti numbers [1, 2, 0, 0], no torsion
+    H(B^+)      Betti numbers [1, 2, 0, 0], no torsion
+    H(B, B^-)   Betti numbers [0, 0, 0, 0], no torsion   <- homology Conley index   (3 s)
+loop block B_L (p = 1): 99841 cells; 1100396 simplices (202241 tetrahedra); 145716 boundary triangles (exit 19814, entrance 125902, unknown 0)
+    H(B)        Betti numbers [1, 1, 0, 0], no torsion
+    H(B^-)      Betti numbers [2, 2, 0, 0], no torsion
+    H(B^+)      Betti numbers [2, 2, 0, 0], no torsion
+    H(B, B^-)   Betti numbers [0, 1, 1, 0], no torsion   <- homology Conley index   (1 s)
+loop block B_LR (p = 2): 199682 cells; 2200792 simplices (404482 tetrahedra); 291432 boundary triangles (exit 39628, entrance 251804, unknown 0)
+    H(B)        Betti numbers [1, 1, 0, 0], no torsion
+    H(B^-)      Betti numbers [2, 2, 0, 0], no torsion
+    H(B^+)      Betti numbers [2, 2, 0, 0], no torsion
+    H(B, B^-)   Betti numbers [0, 1, 1, 0], no torsion   <- homology Conley index   (3 s)
+loop block B_LLR (p = 3): 299523 cells; 3301188 simplices (606723 tetrahedra); 437148 boundary triangles (exit 59442, entrance 377706, unknown 0)
+    H(B)        Betti numbers [1, 1, 0, 0], no torsion
+    H(B^-)      Betti numbers [2, 2, 0, 0], no torsion
+    H(B^+)      Betti numbers [2, 2, 0, 0], no torsion
+    H(B, B^-)   Betti numbers [0, 1, 1, 0], no torsion   <- homology Conley index   (4 s)
+
+all boundary faces strictly transversal

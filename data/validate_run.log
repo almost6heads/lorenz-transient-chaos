@@ -1,0 +1,100 @@
+Lorenz block (sigma = 10, b = 8/3, r = 18): 130440 vertices, 151041 cells (48641 chamber tetrahedra, 102400 tube prisms); I = 3200, J = 8, K = 1
+
+(P1) cell complex and embedding
+  all cell Jacobians certified positive (151041 of 151041)                       OK
+  every face lies in one or two cells (multiplicities Dict(2 => 280440, 1 => 145684)) OK
+  cells consistently oriented (outward normals opposite on every interior face)  OK
+  vertex links: 0 interior (2-spheres), 130440 boundary (disks)                  OK
+  all 130440 vertices lie on the boundary                                        OK
+  boundary surface connected (145684 faces)                                      OK
+  every bilinear boundary face injective                                         OK
+  boundary faces pairwise separated (5625945 pairs with overlapping boxes, 109 s) OK
+    (of these, 4026 pairs of triangles sharing one vertex certified by the side test)
+    product structure of the tubes (proof of Lemma 5.3)
+  L: 3200 slabs of 16 prisms between consecutive slices, one triangle pattern    OK
+  R: 3200 slabs of 16 prisms between consecutive slices, one triangle pattern    OK
+
+(P2) block conditions (faces, edges, vertices) for all configurations; each configuration is also checked to be a
+     3-manifold with connected boundary, and its exit/entrance sets to have no points off the exit/entrance faces
+  C          faces  30548 (exit  7030, entrance  23518), mixed edges   396 convex, vertices  15276 [  7 s] OK
+  L1         faces  21938 (exit  2450, entrance  19488), mixed edges  4886 convex, vertices  21924 [ 10 s] OK
+  L2         faces  16700 (exit  1868, entrance  14832), mixed edges  3722 convex, vertices  16686 [ 10 s] OK
+  L3         faces  16808 (exit  1880, entrance  14928), mixed edges  3746 convex, vertices  16794 [  9 s] OK
+  L4         faces   2282 (exit   266, entrance   2016), mixed edges   518 convex, vertices   2268 [  0 s] OK
+  R1         faces  21938 (exit  2450, entrance  19488), mixed edges  4886 convex, vertices  21924 [ 11 s] OK
+  R2         faces  16700 (exit  1868, entrance  14832), mixed edges  3722 convex, vertices  16686 [  9 s] OK
+  R3         faces  16808 (exit  1880, entrance  14928), mixed edges  3746 convex, vertices  16794 [  8 s] OK
+  R4         faces   2282 (exit   266, entrance   2016), mixed edges   518 convex, vertices   2268 [  0 s] OK
+  C+L1       faces  52454 (exit  9464, entrance  42990), mixed edges  5264 convex, vertices  37182 [ 13 s] OK
+  L1+L2      faces  38606 (exit  4302, entrance  34304), mixed edges  8590 convex, vertices  38592 [  9 s] OK
+  L2+L3      faces  33476 (exit  3732, entrance  29744), mixed edges  7450 convex, vertices  33462 [  9 s] OK
+  L3+L4      faces  19058 (exit  2130, entrance  16928), mixed edges  4246 convex, vertices  19044 [  4 s] OK
+  L4+C       faces  32798 (exit  7280, entrance  25518), mixed edges   896 convex, vertices  17526 [  6 s] OK
+  C+R1       faces  52454 (exit  9464, entrance  42990), mixed edges  5264 convex, vertices  37182 [ 13 s] OK
+  R1+R2      faces  38606 (exit  4302, entrance  34304), mixed edges  8590 convex, vertices  38592 [ 10 s] OK
+  R2+R3      faces  33476 (exit  3732, entrance  29744), mixed edges  7450 convex, vertices  33462 [  9 s] OK
+  R3+R4      faces  19058 (exit  2130, entrance  16928), mixed edges  4246 convex, vertices  19044 [  6 s] OK
+  R4+C       faces  32798 (exit  7280, entrance  25518), mixed edges   896 convex, vertices  17526 [  6 s] OK
+  block      faces 145684 (exit 19798, entrance 125886), mixed edges 25960 convex, vertices 130440 [ 36 s] OK
+    vertices of the block: 3318 exit, 101162 entrance, 25960 external tangencies
+    face types of the tube segments, face by face (Lemma 5.3: Z^- = u-sides + out-slice):
+  L1: u-sides (2434) and out-slice (16) exit, s-sides (19472) and in-slice (16) entrance OK
+  L2: u-sides (1852) and out-slice (16) exit, s-sides (14816) and in-slice (16) entrance OK
+  L3: u-sides (1864) and out-slice (16) exit, s-sides (14912) and in-slice (16) entrance OK
+  L4: u-sides (250) and out-slice (16) exit, s-sides (2000) and in-slice (16) entrance OK
+  R1: u-sides (2434) and out-slice (16) exit, s-sides (19472) and in-slice (16) entrance OK
+  R2: u-sides (1852) and out-slice (16) exit, s-sides (14816) and in-slice (16) entrance OK
+  R3: u-sides (1864) and out-slice (16) exit, s-sides (14912) and in-slice (16) entrance OK
+  R4: u-sides (250) and out-slice (16) exit, s-sides (2000) and in-slice (16) entrance OK
+    additional consistency check, not needed for the proof: B_L = C + T_L, B_R = C + T_R, and the loop union for the
+    word LR in the two-sheet cover (contains the junction configurations (L4,C,R1) and (R4,C,L1))
+  cover B_L  faces  88116 (exit 13414, entrance  74702), mixed edges 13178 convex, vertices  72858 [ 38 s] OK
+  cover B_R  faces  88116 (exit 13414, entrance  74702), mixed edges 13178 convex, vertices  72858 [ 37 s] OK
+  cover B_LR faces 176232 (exit 26828, entrance 149404), mixed edges 26356 convex, vertices 145716 [ 79 s] OK
+
+(P3) empty invariant parts
+  Inv(C) = empty: zdot <= max|x| max|y| - b min z = -15.0545 < 0 on the box of C OK
+  Inv(L1) = empty: c.f >= 6.389 > 0 on all 19472 prisms (Bernstein), c = (447, 710, -544)/1000 OK
+  Inv(L2) = empty: c.f >= 25.483 > 0 on all 14816 prisms (Bernstein), c = (408, 97, 908)/1000 OK
+  Inv(L3) = empty: c.f >= 30.369 > 0 on all 14912 prisms (Bernstein), c = (-593, -798, -109)/1000 OK
+  Inv(L4) = empty: c.f >= 45.473 > 0 on all 2000 prisms (Bernstein), c = (-498, -30, -867)/1000 OK
+  Inv(R1) = empty: c.f >= 6.389 > 0 on all 19472 prisms (Bernstein), c = (-447, -710, -544)/1000 OK
+  Inv(R2) = empty: c.f >= 25.483 > 0 on all 14816 prisms (Bernstein), c = (-408, -97, 908)/1000 OK
+  Inv(R3) = empty: c.f >= 30.369 > 0 on all 14912 prisms (Bernstein), c = (593, 798, -109)/1000 OK
+  Inv(R4) = empty: c.f >= 45.473 > 0 on all 2000 prisms (Bernstein), c = (498, 30, -867)/1000 OK
+
+(P4) consecutive pairs: vertex classes on the glued slices; vertex-set intersections of all segments
+  consecutive segments share exactly the vertices of their common slice          OK
+  non-consecutive segments share no vertex                                       OK
+  (C, L1) on slice 0: Sigma in C^- cap C^+, Sigma in L1^+, Sigma cap L1^- = the two u-edges OK
+  (L1, L2) on slice 1217: Sigma in L1^- cap L1^+, Sigma in L2^+, Sigma cap L2^- = the two u-edges OK
+  (L2, L3) on slice 2143: Sigma in L2^- cap L2^+, Sigma in L3^+, Sigma cap L3^- = the two u-edges OK
+  (L3, L4) on slice 3075: Sigma in L3^- cap L3^+, Sigma in L4^+, Sigma cap L4^- = the two u-edges OK
+  (L4, C) on slice 3200: Sigma in L4^- cap L4^+, Sigma in C^+, Sigma cap C^- = the two u-edges OK
+  (C, R1) on slice 0: Sigma in C^- cap C^+, Sigma in R1^+, Sigma cap R1^- = the two u-edges OK
+  (R1, R2) on slice 1217: Sigma in R1^- cap R1^+, Sigma in R2^+, Sigma cap R2^- = the two u-edges OK
+  (R2, R3) on slice 2143: Sigma in R2^- cap R2^+, Sigma in R3^+, Sigma cap R3^- = the two u-edges OK
+  (R3, R4) on slice 3075: Sigma in R3^- cap R3^+, Sigma in R4^+, Sigma cap R4^- = the two u-edges OK
+  (R4, C) on slice 3200: Sigma in R4^- cap R4^+, Sigma in C^+, Sigma cap C^- = the two u-edges OK
+
+(P5) exit set of the chamber and chamber transfers
+  exit faces of C: exactly the caps Xi_+-, the strip G_b and the bands D_L, D_R  OK
+  entrance faces of C: exactly the walls W_1, W_2, the strip G_t and the bands A_L, A_R OK
+    (descriptive, by FACETAGS) caps: 6982 triangles in 2 components; G_b: 16 triangles
+  D_L: the exit faces of C with all vertices on slice 0 are exactly the 16 band triangles OK
+    (descriptive) Omega = D_L: component containing the u-edge j = 0: {D_R, G_b, caps}; containing j = J: {caps}
+  transfer L4 -> C -> L1: E' has 2 components; u-edges are edges of E'; D cap E' = u-edges of D; eta = +1 OK
+  D_R: the exit faces of C with all vertices on slice 0 are exactly the 16 band triangles OK
+  transfer L4 -> C -> R1: E' has 2 components; u-edges are edges of E'; D cap E' = u-edges of D; eta = -1 OK
+  transfer R4 -> C -> L1: E' has 2 components; u-edges are edges of E'; D cap E' = u-edges of D; eta = -1 OK
+    (descriptive) Omega = D_R: component containing the u-edge j = 0: {D_L, G_b, caps}; containing j = J: {caps}
+  transfer R4 -> C -> R1: E' has 2 components; u-edges are edges of E'; D cap E' = u-edges of D; eta = +1 OK
+  eta(A_L,D_L) = eta(A_R,D_R) = +1, eta(A_L,D_R) = eta(A_R,D_L) = -1             OK
+  word L     : h_{B_s} = +1 on H_1, Lef(h_{B_s}) = -1
+  word R     : h_{B_s} = +1 on H_1, Lef(h_{B_s}) = -1
+  word LR    : h_{B_s} = +1 on H_1, Lef(h_{B_s}) = -1
+  word LLR   : h_{B_s} = +1 on H_1, Lef(h_{B_s}) = -1
+  word LRR   : h_{B_s} = +1 on H_1, Lef(h_{B_s}) = -1
+  word LLRLR : h_{B_s} = +1 on H_1, Lef(h_{B_s}) = -1
+
+RESULT: ALL HYPOTHESES VERIFIED   (total 626 s)
