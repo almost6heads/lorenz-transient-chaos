@@ -67,7 +67,8 @@ with them. The groups (P1)–(P5) are the items (P1)–(P5) of Section 5.4 of th
   before the slice; in the segment after it, the 4 vertices of the u-edges are external tangencies and the other 14
   are entrance points), vertex-set intersections of all segments;
 * (P5) the exit set of the chamber and the transfer signs (Lemma 5.4): the exit faces of C on slice 0 are exactly the
-  16 triangles of the departure band; after removing a departure band exactly two components remain; the u-edges are
+  16 triangles of the departure band, and the entrance faces of C on the last slice are exactly the 16 triangles of
+  the arrival band; after removing a departure band exactly two components remain; the u-edges are
   edges of its faces. The transfer signs use only the tube grids and the exact face types. The FACETAGS of the data
   file are only used for the lines marked "descriptive", which report which parts of the chamber form the components
   and are not used in the proof.

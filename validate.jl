@@ -8,7 +8,8 @@
 #        check (not needed for the proof) also B_L, B_R and the LR cover loop
 #   (P3) empty invariant parts of all segments (Proposition 5.5)
 #   (P4) proper pairs: vertex classes on the glued slices
-#   (P5) exit set of the chamber (band faces identified exactly) and the chamber transfer signs (Lemma 5.4)
+#   (P5) exit set of the chamber (departure and arrival band faces identified exactly) and the chamber transfer
+#        signs (Lemma 5.4)
 # usage (from the top folder of this repository): julia --project=. -t 4 validate.jl [blockfile]
 #   (about 10-15 minutes with 4 threads)
 using Printf, StaticArrays, LinearAlgebra
@@ -299,17 +300,27 @@ function vcomp(Ps)
     return Dict(x => fnd(x) for x in keys(par))
 end
 eta = Dict{Tuple{Symbol,Symbol},Int}()
+"""The 2J triangles (sorted vertex ids) of slice a of the tube grid tb."""
+function slice_triangles(tb, a)
+    tris = Set{Vector{Int}}()
+    for j in 0:J-1
+        push!(tris, sort([tb[a+1, j+1, 1], tb[a+1, j+2, 1], tb[a+1, j+2, 2]]))
+        push!(tris, sort([tb[a+1, j+1, 1], tb[a+1, j+2, 2], tb[a+1, j+1, 2]]))
+    end
+    return tris
+end
 # arrival band A = slice I of the tube `inside`, departure band Omega = slice 0 of the tube `outside`
 for (inside, intb) in ((:L, B.tubeL), (:R, B.tubeR)), (outside, outtb, Oset) in ((:L, B.tubeL, S0), (:R, B.tubeR, MS0))
     if inside == :L                 # once for each Omega: its faces are exactly the 16 triangles of the band
         bandP = Set(sort(P.v) for P in exitP if onband(P, Oset))
-        tris = Set{Vector{Int}}()
-        for j in 0:J-1
-            push!(tris, sort([outtb[1, j+1, 1], outtb[1, j+2, 1], outtb[1, j+2, 2]]))
-            push!(tris, sort([outtb[1, j+1, 1], outtb[1, j+2, 2], outtb[1, j+1, 2]]))
-        end
         check("D_$(outside): the exit faces of C with all vertices on slice 0 are exactly the $(2J) band triangles",
-              bandP == tris)
+              bandP == slice_triangles(outtb, 0))
+    end
+    if outside == :L                # once for each A: its faces are exactly the 16 triangles of the band (used for
+        Aset = Set(intb[nslab+1, :, :])                       # Z cap Z' = Pi in (P4), i.e., A is a face set of C)
+        bandA = Set(sort(P.v) for P in entP if onband(P, Aset))
+        check("A_$(inside): the entrance faces of C with all vertices on slice $nslab are exactly the $(2J) band triangles",
+              bandA == slice_triangles(intb, nslab))
     end
     Eprime = [P for P in exitP if !onband(P, Oset)]          # E'_Omega = cl(C^- minus Omega)
     comp = vcomp(Eprime)
