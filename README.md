@@ -1,4 +1,4 @@
-# Computer-assisted proof of Lorenz-like chaos for r = 18: code and data
+# Computer-assisted proof of Lorenz-like chaos for r = 18: Code and data
 
 This repository contains everything needed to reproduce the computer-assisted part (Section 5) of the paper
 
@@ -44,12 +44,24 @@ November 2026.
 
 ## Running
 
-    julia --project=. test/runtests.jl                 # unit tests, a few seconds
-    julia --project=. -t 4 validate.jl                 # the proof, about 10 minutes with 4 threads; writes data/validation_report.txt
-    julia --project=. -t 4 --heap-size-hint=6G blockindex.jl   # Conley indices (Remark 5.8), about 70 seconds, 6.5 GB of memory
-    julia --project=. visualize.jl                     # block figures, about 30 seconds; writes figures/blk_*.png
-    julia --project=. -t 4 visualize_dynamics.jl       # dynamics figures, about 1 minute; writes figures/dyn_*.pdf, .png
-    julia --project=. -t 4 construct/build_block.jl    # optional: rebuild the block, about 30 seconds
+    # Unit tests, a few seconds
+    julia --project=. test/runtests.jl
+
+    # The proof, about 10 minutes with 4 threads
+    # (writes data/validation_report.txt)
+    julia --project=. -t 4 validate.jl
+
+    # Conley indices (Remark 5.8), about 70 seconds, 6.5 GB of memory
+    julia --project=. -t 4 --heap-size-hint=6G blockindex.jl
+
+    # Block figures, about 30 seconds (writes figures/blk_*.png)
+    julia --project=. visualize.jl
+
+    # Dynamics figures, about 1 minute (writes figures/dyn_*.pdf, .png)
+    julia --project=. -t 4 visualize_dynamics.jl
+
+    # Optional: Rebuild the block, about 30 seconds
+    julia --project=. -t 4 construct/build_block.jl
 
 The option `-t 4` runs Julia with four threads. Use the number of cores of your computer instead, or `-t auto`. The
 option `--project=.` makes Julia use the package versions of this repository.
