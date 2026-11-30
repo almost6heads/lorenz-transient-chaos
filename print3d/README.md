@@ -8,6 +8,13 @@ Three OpenSCAD models of the block of the paper (data: `../data/lorenz_block_r18
 | `lorenz_block_junction.scad` | the junction C with four stubs: beginnings of L_1, R_1 (departing) and ends of L_4, R_4 (arriving) | 10 mm per unit | about 111 × 63 × 177 mm |
 | `lorenz_block_segments.scad` | the complete block, one color per segment (C, L_1..L_4, R_1..R_4), the transitions between segments black | 5 mm per unit | about 136 × 168 × 133 mm |
 
+<p align="center">
+  <img src="photo_lorenz_block.jpg" width="600"
+       alt="3D print of the Lorenz block for r = 18, colored by segments">
+  <br>
+  <em>A print of model 3 (colored by segments). The filaments differ from the colors in the table below.</em>
+</p>
+
 ## Colors (models 1 and 2)
 
 * **magenta** `#E0009A`: exit faces. These are the u-sides of the tubes (thin bands along the tube edges), the caps

@@ -12,6 +12,13 @@ That part shows that the Lorenz system
 has a Lorenz block, which yields periodic orbits for all periodic symbol sequences and a semiconjugacy to the full
 shift on two symbols (Theorem 5.6 of the paper).
 
+<p align="center">
+  <img src="print3d/photo_lorenz_block.jpg" width="600"
+       alt="3D print of the Lorenz block for r = 18, colored by segments">
+  <br>
+  <em>A multicolor 3D print of the Lorenz block, colored by segments (see <a href="print3d/"><code>print3d/</code></a>).</em>
+</p>
+
 Theorem, lemma, remark, section and figure numbers in this repository refer to the version of the paper of
 November 2026.
 
@@ -90,7 +97,7 @@ with them. The groups (P1)–(P5) are the items (P1)–(P5) of Section 5.4 of th
 | `src/LorenzBlock.jl` | reading the data file; the segments, consecutive unions and cover blocks used in the proof |
 | `construct/src/*.jl` | construction modules: `LorenzTools` (flow, periodic orbits), `LoopMesh` (section, invariant curve, tubes), `Chamber`, `Chamber2` (junction chamber) |
 | `test/runtests.jl` | unit tests of `ExactTransversality`, including negative tests (tangential faces, reflex edges, pass-through and degenerate vertex cones, pinched vertices, folded cells and patches, intersecting faces, Bernstein subdivision) |
-| `print3d/` | OpenSCAD models of the block for multicolor 3D printing (full block colored by exit/entrance faces, junction with stubs, full block colored by segments), STL parts, and a README with instructions |
+| `print3d/` | OpenSCAD models of the block for multicolor 3D printing (full block colored by exit/entrance faces, junction with stubs, full block colored by segments), STL parts, a photo of a print, and a README with instructions |
 
 The folder `figures/` is created by the two visualization scripts and is not part of the repository.
 
