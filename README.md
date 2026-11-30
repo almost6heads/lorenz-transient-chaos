@@ -71,24 +71,24 @@ option `--project=.` makes Julia use the package versions of this repository.
 repository were produced by `validate.jl` and `blockindex.jl` on the block of the paper, so a new run can be compared
 with them. The groups (P1)–(P5) are the items (P1)–(P5) of Section 5.4 of the paper:
 
-* (P1) cell complex and embedding: cell Jacobians, consistent orientation, face multiplicities, vertex links (all
+* (P1) Cell complex and embedding: Cell Jacobians, consistent orientation, face multiplicities, vertex links (all
   vertices lie on the boundary), connected boundary, injective faces, and the pairwise separation of the boundary
-  faces (Lemma 5.2); the product structure of the tubes used in the proof of Lemma 5.3 (every prism of slab a joins
-  the grid points (a, j, ν) and (a+1, j, ν), with the same triangle pattern on all slices);
-* (P2) block conditions (Lemma 5.1) for C, L_1..L_4, R_1..R_4, all consecutive unions and the whole block; each
+  faces (Lemma 5.2). In addition, the product structure of the tubes used in the proof of Lemma 5.3 (every prism of
+  slab a joins the grid points (a, j, ν) and (a+1, j, ν), with the same triangle pattern on all slices).
+* (P2) Block conditions (Lemma 5.1) for C, L_1..L_4, R_1..R_4, all consecutive unions and the whole block. Each
   configuration is also checked to be a 3-manifold with connected boundary, and to have no exit (entrance) points
-  outside its exit (entrance) faces; the exit/entrance type of every face of every tube segment is checked face by face
+  outside its exit (entrance) faces. The exit/entrance type of every face of every tube segment is checked face by face
   (u-sides and out-slice exit, s-sides and in-slice entrance, Lemma 5.3). As an additional consistency check, which the
   proof does not need (the cover blocks are blocks by Lemma 4.3 of the paper), the same is verified for B_L = C + T_L,
-  B_R = C + T_R and the loop union of the word LR in the two-sheet cover;
-* (P3) empty invariant parts (Proposition 5.5);
-* (P4) proper pairs: vertex classes on the glued slices (all 18 slice vertices are external tangencies of the segment
-  before the slice; in the segment after it, the 4 vertices of the u-edges are external tangencies and the other 14
-  are entrance points), vertex-set intersections of all segments;
-* (P5) the exit set of the chamber and the transfer signs (Lemma 5.4): the exit faces of C on slice 0 are exactly the
+  B_R = C + T_R and the loop union of the word LR in the two-sheet cover.
+* (P3) Empty invariant parts (Proposition 5.5).
+* (P4) Proper pairs: Vertex classes on the glued slices and vertex-set intersections of all segments. All 18 slice
+  vertices are external tangencies of the segment before the slice. In the segment after it, the 4 vertices of the
+  u-edges are external tangencies and the other 14 are entrance points.
+* (P5) The exit set of the chamber and the transfer signs (Lemma 5.4): The exit faces of C on slice 0 are exactly the
   16 triangles of the departure band, and the entrance faces of C on the last slice are exactly the 16 triangles of
-  the arrival band; after removing a departure band exactly two components remain; the u-edges are
-  edges of its faces. The transfer signs use only the tube grids and the exact face types. The FACETAGS of the data
+  the arrival band. After removing a departure band exactly two components remain, and the u-edges are edges of its
+  faces. The transfer signs use only the tube grids and the exact face types. The FACETAGS of the data
   file are only used for the lines marked "descriptive", which report which parts of the chamber form the components
   and are not used in the proof.
 
@@ -96,17 +96,17 @@ with them. The groups (P1)–(P5) are the items (P1)–(P5) of Section 5.4 of th
 
 | file | content |
 |---|---|
-| `data/lorenz_block_r18.txt` | the block used in the paper: 130440 vertices, 151041 cells (102400 prisms, 48641 tetrahedra); SHA-256 `601938da4525354115c84b2471aba291b905db8fed826e4cd733cbeb280fb291` |
+| `data/lorenz_block_r18.txt` | the block used in the paper: 130440 vertices, 151041 cells (102400 prisms, 48641 tetrahedra). SHA-256 `601938da4525354115c84b2471aba291b905db8fed826e4cd733cbeb280fb291` |
 | `data/validation_report.txt`, `data/validate_run.log` | report and console output of `validate.jl` for the block of the paper |
 | `data/blockindex_report.txt` | report of `blockindex.jl` for the block of the paper |
 | `data/rebuilt/` | a block rebuilt by `construct/build_block.jl`, with its validation report and log (see "Notes" below) |
-| `validate.jl` | **the proof computations**: exact verification of all hypotheses (writes `data/validation_report.txt`) |
-| `blockindex.jl` | not part of the proof: integral homology of B, B^-, B^+ and of the pair (B, B^-) (the homology Conley index) for the whole block and the loop blocks B_L, B_LR, B_LLR (Remark 5.8; writes `data/blockindex_report.txt`) |
+| `validate.jl` | **the proof computations**: Exact verification of all hypotheses (writes `data/validation_report.txt`) |
+| `blockindex.jl` | not part of the proof: Integral homology of B, B^-, B^+ and of the pair (B, B^-) (the homology Conley index) for the whole block and the loop blocks B_L, B_LR, B_LLR (Remark 5.8), writes `data/blockindex_report.txt` |
 | `visualize.jl` | figures of the block (`figures/blk_*.png`), including `blk_bottom.png` (how the departure bands leave the junction, and the gap G_b) |
-| `visualize_dynamics.jl` | figures of the dynamical background (`figures/dyn_*.png`): orbits, the one-dimensional Lorenz map and the window |
+| `visualize_dynamics.jl` | figures of the dynamical background (`figures/dyn_*.png`): Orbits, the one-dimensional Lorenz map and the window |
 | `construct/build_block.jl` | construction of the block from scratch (tubes, chamber, TetGen), following Sections 5.1 and 5.2 of the paper |
-| `src/ExactTransversality.jl` | general module: exact (rational) verification of block conditions for complexes of tetrahedra and ruled prisms |
-| `src/LorenzBlock.jl` | reading the data file; the segments, consecutive unions and cover blocks used in the proof |
+| `src/ExactTransversality.jl` | general module: Exact (rational) verification of block conditions for complexes of tetrahedra and ruled prisms |
+| `src/LorenzBlock.jl` | reading the data file, and the segments, consecutive unions and cover blocks used in the proof |
 | `construct/src/*.jl` | construction modules: `LorenzTools` (flow, periodic orbits), `LoopMesh` (section, invariant curve, tubes), `Chamber`, `Chamber2` (junction chamber) |
 | `test/runtests.jl` | unit tests of `ExactTransversality`, including negative tests (tangential faces, reflex edges, pass-through and degenerate vertex cones, pinched vertices, folded cells and patches, intersecting faces, Bernstein subdivision) |
 | `print3d/` | OpenSCAD models of the block for multicolor 3D printing (full block colored by exit/entrance faces, junction with stubs, full block colored by segments), STL parts, a photo of a print, and a README with instructions |
@@ -115,20 +115,20 @@ The folder `figures/` is created by the two visualization scripts and is not par
 
 ## The data file
 
-Plain text. Coordinates are written as the shortest decimal strings that round-trip to the Float64 values; the block
+Plain text. Coordinates are written as the shortest decimal strings that round-trip to the Float64 values. The block
 is *defined* by these Float64 numbers, which are converted to rationals exactly. Sections:
 
-* `PARAMS` … `END`: construction parameters (I = 3200 slabs, J = 8 label strips, K = 1 layer, s-offset h0 = 0.2, window
+* `PARAMS` … `END`: Construction parameters (I = 3200 slabs, J = 8 label strips, K = 1 layer, s-offset h0 = 0.2, window
   [ya, yb] = [−1.62, 0.668], e_hi = 0.15, chamber rows Lc = 80, correction profile `equalize`, β = 0.4, nAu = 4).
-* `VERTICES n`: n lines `x y z`.
-* `CELLS m`: m lines `kind tag slab v1 … vk`, with `kind` ∈ {`prism`, `tet`} and `tag` ∈ {`L`, `R`, `C`}. `slab` is the
+* `VERTICES n`: Followed by n lines `x y z`.
+* `CELLS m`: Followed by m lines `kind tag slab v1 … vk`, with `kind` ∈ {`prism`, `tet`} and `tag` ∈ {`L`, `R`, `C`}. `slab` is the
   slab index a (cell between the slices a and a+1) for tube cells and −1 for chamber cells. Prism vertices are
   (A1, A2, A3, B1, B2, B3), with the triangle A on slice a, the triangle B on slice a+1, and A_i joined to B_i. The prism
   is the ruled solid P(β, w) = (1−w) Σ β_i A_i + w Σ β_i B_i.
-* `TUBEL I1 I2 I3`, `TUBER …`: vertex ids of the tube grids. Line a+1 lists the ids of slice a for (b, c) = (0,0),
-  (1,0), …, (J,0), (0,1), …, (J,1). Here b is the label index (called j in the paper; b = 0 and b = J are the
-  u-edges) and c the layer (called ν in the paper; c = 0, 1 are the two s-sides).
-* `FACETAGS n`: boundary triangles of the chamber (sorted vertex ids) with their part: `C_top_band` (A_L, A_R),
+* `TUBEL I1 I2 I3`, `TUBER …`: Vertex ids of the tube grids. Line a+1 lists the ids of slice a for (b, c) = (0,0),
+  (1,0), …, (J,0), (0,1), …, (J,1). Here b is the label index (called j in the paper, where b = 0 and b = J are
+  the u-edges) and c the layer (called ν in the paper, where c = 0, 1 are the two s-sides).
+* `FACETAGS n`: Boundary triangles of the chamber (sorted vertex ids) with their part: `C_top_band` (A_L, A_R),
   `C_top_free` (G_t), `C_bottom_band` (D_L, D_R), `C_bottom_free` (G_b), `C_wall` (W_1, W_2), `C_cap` (the caps Ξ_± of the paper).
 
 ## Notes
