@@ -77,7 +77,7 @@ end
 perm = sortperm(tP); tPs, tQs = tP[perm], tQ[perm]
 dev = maximum(filter(!isnan, [abs(interp(tPs, tQs, t) + interp(tPs, tQs, -t)) for t in range(0.05, 2.1, length=400)]))
 @printf("unfolded map: max |f_+(t) - f_-(t)| for 0.05 <= |t| <= 2.1: %.2e\n", dev)
-# Sparrow's rectangle for the window: |t| <= Bw, |sigma| <= Sw, where sigma is the coordinate across the curves
+# parallelogram for the window (Sparrow's rectangle up to a linear change of coordinates): |t| <= Bw, |sigma| <= Sw, where sigma is the coordinate across the curves
 dvec = normalize(LoopMesh.cpoint(L2, yb) - LoopMesh.cpoint(L2, ya)); mvec = SVector(-dvec[2], dvec[1])
 sco(q) = mvec[1] * q[1] + mvec[2] * q[2]
 Bw = max(-tco(LoopMesh.cpoint(L2, ya)), tco(LoopMesh.cpoint(L2, yb)))     # t(y_-) = -1.369, t(y_+) = 1.362
@@ -88,7 +88,7 @@ inP(t, s) = (xy = A2 \ [t, s]; SVector(xy[1], xy[2], p.r - 1))           # point
 # the curve onto which a point returns, encoded by the sign of sigma of the return point (sigma has opposite
 # signs on L_+ and L_-; 0 if the point does not return)
 lands(q) = (F = LoopMesh.ret_map(p, q)[1]; F === nothing ? 0.0 : sign(sco(F)))
-# W^s(0) cap P inside the rectangle: for each sigma, the t at which the landing curve switches (bisection)
+# W^s(0) cap P inside the parallelogram: for each sigma, the t at which the landing curve switches (bisection)
 function wsplit(s; a=-0.3, b=0.3)
     la = lands(inP(a, s))
     for _ in 1:40
@@ -100,7 +100,7 @@ end
 # (the point sigma = t = 0 lies on the z-axis, which belongs to W^s(0) and never returns to P; by symmetry
 # the curve passes through it)
 sws = range(-Sw, Sw, length=41); tws = [abs(s) < 1e-12 ? 0.0 : wsplit(s) for s in sws]
-@printf("rectangle |t| <= %.3f, |sigma| <= %.3f; W^s(0) in it: |t| <= %.4f\n", Bw, Sw, maximum(abs.(tws)))
+@printf("parallelogram |t| <= %.3f, |sigma| <= %.3f; W^s(0) in it: |t| <= %.4f\n", Bw, Sw, maximum(abs.(tws)))
 # images of the two halves H_+- (sampled densely near W^s(0)); +1: half containing p* side t > 0
 img = Dict(1 => SVector{3,Float64}[], -1 => SVector{3,Float64}[])
 ks = range(0, 1, length=40)[2:end] .^ 3
@@ -121,7 +121,7 @@ let fig = Figure(size=(2100, 860))
     fsz = 42    # the figure is printed at text width
     bl, og, pu, gd = :royalblue3, :darkorange2, RGBf(0.50, 0.10, 0.62), :goldenrod
     P2(q) = Point2f(q[1], q[2])
-    # (a) the section P with the rectangle, its two halves H_+- (split by W^s(0)), and their images
+    # (a) the section P with the parallelogram, its two halves H_+- (split by W^s(0)), and their images
     ax1 = Axis(fig[1, 1], xlabel=L"x", ylabel=L"y", aspect=DataAspect(), title=L"\text{(a) the section } \mathcal{P}",
                titlesize=fsz, xlabelsize=fsz, ylabelsize=fsz, xticklabelsize=fsz - 6, yticklabelsize=fsz - 6)
     wsc = [inP(t, s) for (t, s) in zip(tws, sws)]
@@ -150,7 +150,7 @@ let fig = Figure(size=(2100, 860))
     text!(ax1, -wplus[1] - 0.15, -wplus[2], text=L"w_-", fontsize=fsz, color=pu, align=(:right, :center))
     text!(ax1, 0.6, -0.25, text=L"W^s(0)", fontsize=fsz - 6, align=(:center, :top))
     limits!(ax1, -4.6, 4.6, -3.0, 3.0)
-    # (b) the return map in the coordinate t, with the square [-Bw, Bw]^2 corresponding to the rectangle
+    # (b) the return map in the coordinate t, with the square [-Bw, Bw]^2 corresponding to the parallelogram
     ax2 = Axis(fig[1, 2], xlabel=L"t", ylabel=L"t \text{ of the return point}", aspect=DataAspect(),
                title=L"\text{(b) in the coordinate } t", titlesize=fsz, xlabelsize=fsz, ylabelsize=fsz,
                xticklabelsize=fsz - 6, yticklabelsize=fsz - 6)
