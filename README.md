@@ -20,7 +20,7 @@ shift on two symbols (Theorem 5.6 of the paper).
 </p>
 
 Theorem, lemma, remark, section and figure numbers in this repository refer to the version of the paper of
-November 2026.
+December 2026.
 
 ## Installation
 
