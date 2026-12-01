@@ -1,0 +1,34 @@
+{
+  "title": "Computer-assisted proof of Lorenz-like chaos for r = 18: Code and data",
+  "upload_type": "software",
+  "description": "<p>Code and data accompanying the paper <em>On detecting periodic orbits and Lorenz-like chaotic dynamics</em> by Marian Mrozek, Roman Srzednicki, and Thomas Wanner.</p><p>The repository contains an explicit Lorenz block for the Lorenz system with σ = 10, b = 8/3, r = 18, consisting of about 150,000 tetrahedra and ruled prisms, together with the Julia programs that verify its properties in exact rational arithmetic and produce all figures of the paper. The verification shows that the first return map to a section of the invariant set of the block is semiconjugate to the full shift on two symbols, and that every periodic symbol sequence is realized by a periodic orbit.</p>",
+  "creators": [
+    {
+      "name": "Mrozek, Marian",
+      "affiliation": "Jagiellonian University",
+      "orcid": "0000-0002-0619-6417"
+    },
+    {
+      "name": "Srzednicki, Roman",
+      "affiliation": "Jagiellonian University",
+      "orcid": "0000-0003-2179-4455"
+    },
+    {
+      "name": "Wanner, Thomas",
+      "affiliation": "George Mason University",
+      "orcid": "0000-0003-3294-0366"
+    }
+  ],
+  "license": "MIT",
+  "keywords": [
+    "Lorenz system",
+    "periodic orbits",
+    "symbolic dynamics",
+    "isolating block",
+    "Lefschetz number",
+    "transient chaos",
+    "computer-assisted proof",
+    "Julia"
+  ],
+  "version": "v1.0.0"
+}
