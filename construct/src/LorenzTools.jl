@@ -1,23 +1,39 @@
+"""
+    LorenzTools
+
+Basic numerical tools for the Lorenz system
+
+    x' = sigma (y - x),   y' = r x - y - x z,   z' = x y - b z.
+
+The module contains a fixed-step RK4 integrator with an optional
+variational equation, the equilibria and the linearization at the
+origin, crossings of horizontal planes, Newton shooting for the
+periodic orbit around `Q_+`, and the unstable manifold of the origin.
+All computations are in `Float64` arithmetic. They are used only for
+the construction of the block and for figures, not in the proof.
+"""
 module LorenzTools
-#
-# Basic numerical tools for the Lorenz system
-#
-#   x' = sigma (y - x),  y' = r x - y - x z,  z' = x y - b z
-#
-# RK4 integrator (fixed step) with optional variational equation,
-# equilibria, Floquet multipliers, shooting for periodic orbits
-# around C+, continuation in r, and manifolds of the origin.
-#
-# Everything here is project code (not part of ConleyDynamics).
 
 using LinearAlgebra
 using StaticArrays
 
 export LorenzParams, lorenz, lorenz_jac, rk4_step, flow, flow_var,
-       equilibria, origin_eigen, find_po, continue_po, floquet,
-       po_trajectory, unstable_manifold_origin, stable_manifold_origin,
+       equilibria, origin_eigen, find_po,
+       po_trajectory, unstable_manifold_origin,
        cross_section
 
+###############################################################################
+#                                                                             #
+#   Vector field and integrators                                              #
+#                                                                             #
+###############################################################################
+
+"""
+    LorenzParams(sigma, b, r)
+    LorenzParams(; sigma=10.0, b=8/3, r=22.0)
+
+The parameters of the Lorenz system.
+"""
 struct LorenzParams
     sigma::Float64
     b::Float64
@@ -25,16 +41,31 @@ struct LorenzParams
 end
 LorenzParams(; sigma=10.0, b=8/3, r=22.0) = LorenzParams(sigma, b, r)
 
+"""
+    lorenz(x, p) -> SVector{3,Float64}
+
+The Lorenz vector field at `x`.
+"""
 @inline function lorenz(x::SVector{3,Float64}, p::LorenzParams)
     SVector(p.sigma*(x[2]-x[1]), p.r*x[1]-x[2]-x[1]*x[3], x[1]*x[2]-p.b*x[3])
 end
 
+"""
+    lorenz_jac(x, p) -> SMatrix{3,3,Float64}
+
+The Jacobian matrix of the Lorenz vector field at `x`.
+"""
 @inline function lorenz_jac(x::SVector{3,Float64}, p::LorenzParams)
     @SMatrix [-p.sigma  p.sigma  0.0;
               p.r-x[3]  -1.0    -x[1];
               x[2]       x[1]   -p.b]
 end
 
+"""
+    rk4_step(x, p, h)
+
+One classical Runge-Kutta step of size `h` from `x`.
+"""
 @inline function rk4_step(x, p::LorenzParams, h)
     k1 = lorenz(x, p)
     k2 = lorenz(x + 0.5h*k1, p)
@@ -46,10 +77,16 @@ end
 """
     flow(x, p, T; h=1e-3)
 
-Integrate from `x` for time `T` (negative allowed) with RK4 steps of
-size at most `h`. Returns the end point.
+Integrate from `x` for the time `T`.
+
+The time `T` may be negative. The integration uses RK4 steps of size at
+most `h`, and the function returns the end point.
 """
 function flow(x::SVector{3,Float64}, p::LorenzParams, T; h=1e-3)
+    #
+    # Integrate the Lorenz system
+    #
+
     n = max(1, ceil(Int, abs(T)/h))
     hh = T/n
     for _ in 1:n
@@ -58,6 +95,9 @@ function flow(x::SVector{3,Float64}, p::LorenzParams, T; h=1e-3)
     return x
 end
 
+# Right-hand side of the variational equation: The vector field, and the
+# derivative of the fundamental matrix M
+
 function _rhs_var(x, M, p)
     return lorenz(x, p), lorenz_jac(x, p)*M
 end
@@ -65,9 +105,16 @@ end
 """
     flow_var(x, p, T; h=1e-3) -> (xT, M)
 
-State and fundamental matrix M = d phi_T / dx (RK4 on the 12-dim system).
+Integrate the Lorenz system together with its variational equation.
+
+The function returns the end point `xT` and the fundamental matrix
+`M = d phi_T / dx`, computed with RK4 on the 12-dimensional system.
 """
 function flow_var(x::SVector{3,Float64}, p::LorenzParams, T; h=1e-3)
+    #
+    # Integrate the variational equation
+    #
+
     n = max(1, ceil(Int, abs(T)/h))
     hh = T/n
     M = SMatrix{3,3,Float64}(I)
@@ -82,10 +129,25 @@ function flow_var(x::SVector{3,Float64}, p::LorenzParams, T; h=1e-3)
     return x, M
 end
 
+###############################################################################
+#                                                                             #
+#   Equilibria, sections, and periodic orbits                                 #
+#                                                                             #
+###############################################################################
+
 """
     equilibria(p) -> (O, Cplus, Cminus)
+
+The three equilibria of the Lorenz system.
+
+These are the origin `O` and the two equilibria `Cplus` and `Cminus`
+(called `Q_+` and `Q_-` in the paper) in the plane `z = r-1`.
 """
 function equilibria(p::LorenzParams)
+    #
+    # Equilibria of the Lorenz system
+    #
+
     c = sqrt(p.b*(p.r-1))
     return SVector(0.0,0,0), SVector(c, c, p.r-1), SVector(-c, -c, p.r-1)
 end
@@ -93,10 +155,17 @@ end
 """
     origin_eigen(p) -> (vals, vecs)
 
-Real eigenvalues of the linearization at the origin sorted descending
-(unstable, weak stable, strong stable) and the matching eigenvectors.
+Eigenvalues and eigenvectors of the linearization at the origin.
+
+The real eigenvalues are sorted in descending order, i.e., unstable,
+weak stable, and strong stable, and the columns of `vecs` are the
+matching eigenvectors.
 """
 function origin_eigen(p::LorenzParams)
+    #
+    # Linearization at the origin
+    #
+
     J = Matrix(lorenz_jac(SVector(0.0,0,0), p))
     E = eigen(J)
     idx = sortperm(real.(E.values), rev=true)
@@ -104,12 +173,20 @@ function origin_eigen(p::LorenzParams)
 end
 
 """
-    cross_section(x0, p, zs; dir=1, h=1e-3, tmax=50)
+    cross_section(x0, p, zs; dir=1, h=1e-3, tmax=50.0) -> (point, time)
 
-Integrate from x0 until the next crossing of the plane z = zs with
-sign(z') = dir. Returns (point, time) or (nothing, tmax).
+Integrate from `x0` until the next crossing of the plane `z = zs`.
+
+Only crossings with `sign(z') = dir` count. The crossing is located by
+a few Newton steps on the step size. The function returns the crossing
+point and the time, or `(nothing, tmax)` if there is no crossing up to
+the time `tmax`.
 """
 function cross_section(x0, p::LorenzParams, zs; dir=1, h=1e-3, tmax=50.0)
+    #
+    # Next crossing of a horizontal plane
+    #
+
     x = x0
     t = 0.0
     g(x) = x[3] - zs
@@ -118,6 +195,9 @@ function cross_section(x0, p::LorenzParams, zs; dir=1, h=1e-3, tmax=50.0)
         xn = rk4_step(x, p, h)
         gn = g(xn)
         if gprev != 0 && sign(gprev) != sign(gn) && sign(gn - gprev) == dir
+
+            # Crossing within this step: Refine the step size s by Newton
+
             s = h * gprev/(gprev - gn)
             for _ in 1:6
                 xs = rk4_step(x, p, s)
@@ -125,18 +205,28 @@ function cross_section(x0, p::LorenzParams, zs; dir=1, h=1e-3, tmax=50.0)
             end
             return rk4_step(x, p, s), t + s
         end
-        x = xn; gprev = gn; t += h
+        x = xn
+        gprev = gn
+        t += h
     end
     return nothing, tmax
 end
 
 """
-    find_po(xguess, Tguess, p; h, tol, maxit) -> (x0, T, M)
+    find_po(xguess, Tguess, p; h=1e-3, tol=1e-11, maxit=40) -> (x0, T, M)
 
-Newton shooting for a periodic orbit through (x, y, zs), zs = r-1 (the
-plane through the equilibria). Unknowns (x, y, T); M is the monodromy.
+Find the periodic orbit through a point of the plane `z = r-1`.
+
+The function uses Newton shooting with the unknowns `(x, y, T)`, where
+the point `(x, y, r-1)` lies in the plane through the equilibria. It
+returns the point `x0` of the orbit in the plane, the period `T`, and
+the monodromy matrix `M`.
 """
 function find_po(xg::SVector{3,Float64}, Tg, p::LorenzParams; h=1e-3, tol=1e-11, maxit=40)
+    #
+    # Newton shooting for a periodic orbit
+    #
+
     zs = p.r - 1
     x0 = SVector(xg[1], xg[2], zs)
     T = Tg
@@ -146,6 +236,9 @@ function find_po(xg::SVector{3,Float64}, Tg, p::LorenzParams; h=1e-3, tol=1e-11,
         if norm(F) < tol
             return x0, T, M
         end
+
+        # Newton step for F(x, y, T) = phi_T(x, y, zs) - (x, y, zs)
+
         f = lorenz(xT, p)
         Jm = hcat(M[:,1] - SVector(1.0,0,0), M[:,2] - SVector(0.0,1,0), f)
         d = Jm \ (-F)
@@ -156,37 +249,15 @@ function find_po(xg::SVector{3,Float64}, Tg, p::LorenzParams; h=1e-3, tol=1e-11,
 end
 
 """
-    floquet(M) -> eigenvalues of M sorted by modulus (descending)
-"""
-function floquet(M)
-    v = eigvals(Matrix(M))
-    return v[sortperm(abs.(v), rev=true)]
-end
+    po_trajectory(x0, T, p; n=400, h=1e-3) -> Vector
 
-"""
-    continue_po(r0, r1, dr, xguess, Tguess; sigma, b, h)
-
-Natural continuation in r from r0 down to r1 (step dr>0).
-Returns vector of NamedTuples (r, x0, T, mult).
-"""
-function continue_po(r0, r1, dr, xg, Tg; sigma=10.0, b=8/3, h=1e-3)
-    out = NamedTuple[]
-    x, T = xg, Tg
-    for r in r0:-abs(dr):r1
-        p = LorenzParams(sigma, b, r)
-        x0, Tn, M = find_po(SVector(x[1], x[2], r-1), T, p; h=h)
-        push!(out, (r=r, x0=x0, T=Tn, mult=floquet(M)))
-        x, T = x0, Tn
-    end
-    return out
-end
-
-"""
-    po_trajectory(x0, T, p; n=400, h=1e-3)
-
-n+1 points along the orbit (both ends included).
+The `n+1` points at the times `kT/n`, `k = 0, ..., n`, along an orbit.
 """
 function po_trajectory(x0, T, p::LorenzParams; n=400, h=1e-3)
+    #
+    # Points along a periodic orbit
+    #
+
     pts = Vector{SVector{3,Float64}}(undef, n+1)
     x = x0
     pts[1] = x
@@ -198,11 +269,18 @@ function po_trajectory(x0, T, p::LorenzParams; n=400, h=1e-3)
 end
 
 """
-    unstable_manifold_origin(p; sgn=1, eps=1e-6, T=8, n=2000)
+    unstable_manifold_origin(p; sgn=1, eps=1e-6, T=8.0, n=2000, h=1e-3) -> Vector
 
-Branch of W^u(0) starting at sgn*eps*v_u, sampled at n+1 times.
+A branch of the unstable manifold of the origin.
+
+The branch starts at `sgn*eps*v_u`, where `v_u` is the unstable
+eigenvector, and is sampled at the `n+1` times `kT/n`.
 """
 function unstable_manifold_origin(p::LorenzParams; sgn=1, eps=1e-6, T=8.0, n=2000, h=1e-3)
+    #
+    # Branch of the unstable manifold of the origin
+    #
+
     vals, vecs = origin_eigen(p)
     v = SVector{3}(vecs[:,1] ./ norm(vecs[:,1]))
     x = sgn*eps*v
@@ -212,27 +290,6 @@ function unstable_manifold_origin(p::LorenzParams; sgn=1, eps=1e-6, T=8.0, n=200
         push!(pts, x)
     end
     return pts
-end
-
-"""
-    stable_manifold_origin(p; ntheta=120, eps=1e-3, T=1.2, nt=120)
-
-Mesh of W^s(0): backward integration of a small circle in the stable
-eigenplane. Returns a vector of rings (each a vector of points).
-"""
-function stable_manifold_origin(p::LorenzParams; ntheta=120, eps=1e-3, T=1.2, nt=120, h=5e-4)
-    vals, vecs = origin_eigen(p)
-    e1 = SVector{3}(vecs[:,2]); e2 = SVector{3}(vecs[:,3])
-    rings = Vector{Vector{SVector{3,Float64}}}()
-    pts = [eps*(cos(th)*e1 + sin(th)*e2) for th in range(0, 2pi, length=ntheta+1)]
-    push!(rings, copy(pts))
-    for k in 1:nt
-        for j in eachindex(pts)
-            pts[j] = flow(pts[j], p, -T/nt; h=h)
-        end
-        push!(rings, copy(pts))
-    end
-    return rings
 end
 
 end # module
