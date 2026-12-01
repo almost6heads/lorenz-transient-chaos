@@ -1,5 +1,7 @@
 # Computer-assisted proof of Lorenz-like chaos for r = 18: Code and data
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24731175.svg)](https://doi.org/10.5281/zenodo.24731175)
+
 This repository contains everything needed to reproduce the computer-assisted part (Section 5) of the paper
 
 > Marian Mrozek, Roman Srzednicki, and Thomas Wanner,
@@ -157,6 +159,21 @@ If you use this code or data, please cite the paper:
        journal = {In preparation},
        year = 2026
        }
+
+The code and data are archived on Zenodo. To cite the software itself, use the DOI of the version you used. Version
+v1.0.0, which accompanies the submitted paper, has the DOI
+[10.5281/zenodo.24731176](https://doi.org/10.5281/zenodo.24731176):
+
+    @software{mrozek:etal:zenodo26,
+       author = {Marian Mrozek and Roman Srzednicki and Thomas Wanner},
+       title = {Computer-assisted proof of {L}orenz-like chaos for $r = 18$: Code and data},
+       version = {v1.0.0},
+       publisher = {Zenodo},
+       year = 2026,
+       doi = {10.5281/zenodo.24731176}
+       }
+
+The DOI [10.5281/zenodo.24731175](https://doi.org/10.5281/zenodo.24731175) always refers to the latest version.
 
 ## License
 
