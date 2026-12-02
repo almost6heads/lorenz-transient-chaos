@@ -5,7 +5,8 @@
 This repository contains everything needed to reproduce the computer-assisted part (Section 5) of the paper
 
 > Marian Mrozek, Roman Srzednicki, and Thomas Wanner,
-> *On detecting periodic orbits and Lorenz-like chaotic dynamics*.
+> *On detecting periodic orbits and Lorenz-like chaotic dynamics*,
+> preprint, [arXiv:2612.02185](https://arxiv.org/abs/2612.02185) [math.DS], 2026.
 
 That part shows that the Lorenz system
 
@@ -153,10 +154,11 @@ is *defined* by these Float64 numbers, which are converted to rationals exactly.
 
 If you use this code or data, please cite the paper:
 
-    @article{mrozek:etal:p25a,
+    @article{mrozek:etal:p26a,
        author = {Marian Mrozek and Roman Srzednicki and Thomas Wanner},
        title = {On detecting periodic orbits and {L}orenz-like chaotic dynamics},
-       journal = {In preparation},
+       journal = {Submitted for publication},
+       note = {arXiv:2612.02185 [math.DS]},
        year = 2026
        }
 
